@@ -8,6 +8,7 @@ Pod::Spec.new do |s|
   s.summary      = package["description"]
   s.homepage     = package["homepage"]
   s.authors      = package["author"]
+  s.license      = { :type => "Proprietary", :file => "LICENSE" }
 
   s.platforms    = { :ios => "12.0" }
   s.source       = { :git => "https://github.com/maestra-io/react-native-sdk.git", :tag => "#{s.version}" }

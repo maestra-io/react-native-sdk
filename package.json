@@ -3,6 +3,7 @@
   "version": "3.0.0",
   "target-version": "3.0.0",
   "description": "SDK for integration React Native mobile apps with Maestra",
+  "license": "SEE LICENSE IN LICENSE",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
   "types": "lib/typescript/index.d.ts",
