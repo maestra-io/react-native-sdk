@@ -1,6 +1,6 @@
 import { Platform } from 'react-native'
 
-import { PLATFORM_ID_KEY } from '../__fixtures__/wireProtocol'
+import { CUSTOMER_ID_KEY } from '../__fixtures__/wireProtocol'
 
 jest.mock('react-native', () => {
   const actualReactNative = jest.requireActual('react-native')
@@ -117,7 +117,7 @@ jest.mock('react-native', () => {
                   recommendations: [
                     {
                       ids: {
-                        [wire.PLATFORM_ID_KEY]: 1528,
+                        [wire.CUSTOMER_ID_KEY]: 1528,
                         website: '4733',
                       },
                       productGroup: {
@@ -406,7 +406,7 @@ describe('Testing Maestra RN SDK', () => {
             recommendations: [
               {
                 ids: {
-                  [PLATFORM_ID_KEY]: 1528,
+                  [CUSTOMER_ID_KEY]: 1528,
                   website: '4733',
                 },
                 productGroup: {
@@ -703,7 +703,7 @@ describe('Testing Maestra RN SDK', () => {
         recommendations: [
           {
             ids: {
-              [PLATFORM_ID_KEY]: 1528,
+              [CUSTOMER_ID_KEY]: 1528,
               website: '4733',
             },
             productGroup: {
