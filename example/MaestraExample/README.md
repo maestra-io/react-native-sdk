@@ -39,5 +39,5 @@ are not on CocoaPods trunk or Maven Central yet, so build them locally first:
 ## Pinned dependencies
 
 - `react-native-permissions` is pinned to 5.6.0: 5.6.1+ raises the pod's deployment target to iOS 15.1, above the
-  13.4 this app inherits from React Native 0.74 (`min_ios_version_supported`) and the 12.0 that `MaestraSdk` needs.
+  15.0 that this app and `MaestraSdk` target.
 - `react-native-safe-area-context` is pinned to 4.10.9: 4.9.x does not compile against React Native 0.74 on Android.
