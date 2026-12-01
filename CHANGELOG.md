@@ -1,0 +1,17 @@
+# Changelog
+
+## [3.0.0] - 2026-12-01
+
+### Changes
+- The SDK is published as `maestra-sdk` and every name follows: native module `MaestraSdk`, event emitter `MaestraJsDelivery`, `MaestraEmbeddedBlock`, pod `MaestraSdk`, Android package `io.maestra.rn_sdk`.
+- Built on the Maestra native SDKs: pods `Maestra` and `MaestraNotifications` 3.0.0, `io.maestra:mobile-sdk` 3.0.1.
+- `executeSyncOperation` reports backend errors with `type: 'MaestraError'`.
+- `executeSyncOperation`: `TransactionAlreadyProcessed` is typed as a success status (`onSuccess`), matching both native SDKs; it is no longer part of the error type.
+- `executeSyncOperation`: `onError` is optional. Without it, errors are written to the native log instead of throwing a `TypeError`; a rejected native call is reported to `onError` as `type: 'InternalError'`.
+- `executeSyncOperation` error types: `httpStatusCode` is `string | number` (iOS sends a string, Android a number) and `statusCode?: number` is added for Android.
+- Android push is Firebase only: automatic initialization loads only the Firebase provider, and `getTokens` returns only the `FCM` token.
+
+## [2.16.0] - 2026-11-05
+
+### Changes
+- Initial release of the Maestra SDK, based on version 2.16.0.

@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="io.maestra.rn_sdk">
+    <application>
+        <provider
+            android:name="io.maestra.rn_sdk.MaestraSdkInitProvider"
+            android:authorities="${applicationId}.maestra.init"
+            android:exported="false" />
+    </application>
+</manifest>
