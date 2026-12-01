@@ -16,8 +16,8 @@ prepare_react_native_project!
 
 setup_permissions(['Notifications'])
 
-# The Maestra pods are not on the CocoaPods trunk yet. Until they are, install them from a local clone of
-# https://github.com/maestra-io/ios-sdk: MAESTRA_IOS_SDK_PATH=/path/to/ios-sdk pod install
+# The Maestra pods come from the CocoaPods trunk. To test against a local clone of
+# https://github.com/maestra-io/ios-sdk instead: MAESTRA_IOS_SDK_PATH=/path/to/ios-sdk pod install
 def maestra_pod(name)
   local_path = ENV['MAESTRA_IOS_SDK_PATH']
   local_path ? pod(name, :path => local_path) : pod(name)

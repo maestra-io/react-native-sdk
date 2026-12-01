@@ -8,7 +8,21 @@ These instructions will help you integrate the Maestra SDK into your React Nativ
 
 ### Installation
 
-Coming soon.
+Add the package:
+
+```sh
+npm install maestra-sdk
+# or
+yarn add maestra-sdk
+```
+
+iOS: install the pods. The SDK requires iOS 15.0 or later, so set `platform :ios, '15.0'` (or higher) in your `Podfile`.
+
+```sh
+cd ios && pod install
+```
+
+Android: no extra setup. The native SDK is resolved from Maven Central, so make sure `mavenCentral()` is in your project's repositories.
 
 ### Initialization
 

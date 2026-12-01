@@ -1,7 +1,3 @@
-type MaestraAPITransactionError = {
-  status: 'TransactionAlreadyProcessed'
-}
-
 type MaestraAPIValidationError = {
   status: 'ValidationError'
   validationMessages: { message: string; location?: string }[]
@@ -11,25 +7,29 @@ type MaestraAPIProtocolError = {
   status: 'ProtocolError'
   errorMessage: string
   errorId: string
-  httpStatusCode: string
+  // iOS sends a string, Android a number (plus `statusCode`).
+  httpStatusCode: string | number
+  statusCode?: number
 }
 
 type MaestraAPIInternalError = {
   status: 'InternalServerError'
   errorMessage: string
   errorId: string
-  httpStatusCode: string
+  // iOS sends a string, Android a number (plus `statusCode`).
+  httpStatusCode: string | number
+  statusCode?: number
 }
 
 type ExecuteSyncOperationMaestraError = {
   type: 'MaestraError'
-  data: MaestraAPITransactionError | MaestraAPIValidationError | MaestraAPIProtocolError | MaestraAPIInternalError
+  data: MaestraAPIValidationError | MaestraAPIProtocolError | MaestraAPIInternalError
 }
 
 type ExecuteSyncOperationNetworkError = {
   type: 'NetworkError'
   data: {
-    httpStatusCode?: string
+    httpStatusCode?: string | number
     errorMessage?: string
     statusCode?: number
     status?: string

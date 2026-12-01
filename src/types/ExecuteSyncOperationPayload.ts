@@ -5,5 +5,5 @@ export type ExecuteSyncOperationPayload = {
   operationSystemName: string
   operationBody: { [key: string]: any }
   onSuccess: (data: ExecuteSyncOperationSuccess) => void
-  onError: (error: ExecuteSyncOperationError) => void
+  onError?: (error: ExecuteSyncOperationError) => void
 }

@@ -1,6 +1,7 @@
 import { EmitterSubscription, NativeEventEmitter, NativeModules, Platform } from 'react-native'
 
 import type { InitializationData, ExecuteSyncOperationPayload, ExecuteAsyncOperationPayload } from './types'
+import type { ExecuteSyncOperationError } from './types/ExecuteSyncOperationError'
 import type { InAppCallback } from './InAppCallback'
 
 import { LogLevel } from './LogLevel'
@@ -404,15 +405,35 @@ class MaestraSdkClass {
 
     const jsonStringPayload = JSON.stringify(operationBody)
 
-    MaestraSdkNative.executeSyncOperation(operationSystemName, jsonStringPayload).then((data: string) => {
-      const response = JSON.parse(data)
-
-      if (response.type && ['MaestraError', 'NetworkError', 'InternalError'].includes(response.type)) {
-        onError(response)
-      } else {
-        onSuccess(response)
+    const reportError = (error: ExecuteSyncOperationError) => {
+      if (onError) {
+        onError(error)
+        return
       }
-    })
+      this.writeNativeLog(`executeSyncOperation ${operationSystemName} failed and onError is not set: ${JSON.stringify(error)}`, LogLevel.ERROR)
+    }
+
+    // Two-argument then: only a native rejection goes to onError, not an exception thrown by onSuccess.
+    MaestraSdkNative.executeSyncOperation(operationSystemName, jsonStringPayload).then(
+      (data: string) => {
+        const response = JSON.parse(data)
+
+        if (response.type && ['MaestraError', 'NetworkError', 'InternalError'].includes(response.type)) {
+          reportError(response)
+        } else {
+          onSuccess(response)
+        }
+      },
+      (error: unknown) => {
+        reportError({
+          type: 'InternalError',
+          data: {
+            errorName: error instanceof Error ? error.name : undefined,
+            errorMessage: error instanceof Error ? error.message : String(error),
+          },
+        })
+      }
+    )
   }
 
   /**

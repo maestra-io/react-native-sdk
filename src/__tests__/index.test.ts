@@ -1,6 +1,7 @@
 import { Platform } from 'react-native'
 
 import { CUSTOMER_ID_KEY } from '../__fixtures__/wireProtocol'
+import { LogLevel } from '../LogLevel'
 
 jest.mock('react-native', () => {
   const actualReactNative = jest.requireActual('react-native')
@@ -724,6 +725,66 @@ describe('Testing Maestra RN SDK', () => {
       })
 
       expect(errorResponse).toBeNull()
+    })
+
+    it('executeSyncOperation logs instead of throwing when an error arrives without onError', async () => {
+      const MaestraSdk = require('../index').default
+      const { NativeModules } = require('react-native')
+      NativeModules.MaestraSdk.writeNativeLog.mockClear()
+
+      const onSuccess = jest.fn()
+
+      MaestraSdk.executeSyncOperation({
+        operationSystemName: 'WrongOperationName',
+        operationBody: syncOperationBody,
+        onSuccess,
+      })
+
+      await new Promise((resolve) => setTimeout(resolve, 10))
+
+      expect(onSuccess).not.toHaveBeenCalled()
+      expect(NativeModules.MaestraSdk.writeNativeLog).toHaveBeenCalledWith(expect.stringContaining('onError is not set'), LogLevel.ERROR)
+    })
+
+    it('executeSyncOperation routes a native rejection to onError', async () => {
+      const MaestraSdk = require('../index').default
+      const { NativeModules } = require('react-native')
+      NativeModules.MaestraSdk.executeSyncOperation.mockImplementationOnce(() => Promise.reject(new Error('Bridge failure')))
+
+      const onSuccess = jest.fn()
+      const onError = jest.fn()
+
+      MaestraSdk.executeSyncOperation({
+        operationSystemName: syncOperationSystemName,
+        operationBody: syncOperationBody,
+        onSuccess,
+        onError,
+      })
+
+      await new Promise((resolve) => setTimeout(resolve, 10))
+
+      expect(onSuccess).not.toHaveBeenCalled()
+      expect(onError).toHaveBeenCalledWith({
+        type: 'InternalError',
+        data: { errorName: 'Error', errorMessage: 'Bridge failure' },
+      })
+    })
+
+    it('executeSyncOperation does not leave a native rejection unhandled without onError', async () => {
+      const MaestraSdk = require('../index').default
+      const { NativeModules } = require('react-native')
+      NativeModules.MaestraSdk.executeSyncOperation.mockImplementationOnce(() => Promise.reject(new Error('Bridge failure')))
+      NativeModules.MaestraSdk.writeNativeLog.mockClear()
+
+      MaestraSdk.executeSyncOperation({
+        operationSystemName: syncOperationSystemName,
+        operationBody: syncOperationBody,
+        onSuccess: jest.fn(),
+      })
+
+      await new Promise((resolve) => setTimeout(resolve, 10))
+
+      expect(NativeModules.MaestraSdk.writeNativeLog).toHaveBeenCalledWith(expect.stringContaining('Bridge failure'), LogLevel.ERROR)
     })
   })
 })

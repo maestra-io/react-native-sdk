@@ -54,8 +54,6 @@ android {
 repositories {
   mavenCentral()
   google()
-  // io.maestra artifacts are not on Maven Central yet; a local `publishToMavenLocal` of android-sdk provides them.
-  mavenLocal()
 
   def found = false
   def defaultDir = null
@@ -129,7 +127,7 @@ dependencies {
   // noinspection GradleDynamicVersion
   api 'com.facebook.react:react-native:+'
   implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
-  api 'io.maestra:mobile-sdk:3.0.0'
+  api 'io.maestra:mobile-sdk:3.0.1'
   implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.8.7"
-  compileOnly 'io.maestra:maestra-common:3.0.0'
+  compileOnly 'io.maestra:maestra-common:3.0.1'
 }

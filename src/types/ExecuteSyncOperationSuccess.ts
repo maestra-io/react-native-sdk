@@ -1,4 +1,4 @@
 export type ExecuteSyncOperationSuccess = {
-  status: 'Success'
+  status: 'Success' | 'TransactionAlreadyProcessed'
   [key: string]: any
 }
