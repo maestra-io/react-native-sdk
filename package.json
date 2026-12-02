@@ -37,7 +37,10 @@
     "ios",
     "android"
   ],
-  "repository": "https://github.com/maestra-io/react-native-sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maestra-io/react-native-sdk.git"
+  },
   "author": "Maestra <support@maestra.io> (https://maestra.io)",
   "bugs": {
     "url": "https://github.com/maestra-io/react-native-sdk/issues"
