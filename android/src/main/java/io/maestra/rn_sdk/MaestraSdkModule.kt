@@ -246,6 +246,14 @@ class MaestraSdkModule(private val reactContext: ReactApplicationContext) : Reac
   }
 
   @ReactMethod
+  fun pushDelivered(uniqKey: String) {
+    Maestra.onPushReceived(
+      context = reactApplicationContext.applicationContext,
+      uniqKey = uniqKey,
+    )
+  }
+
+  @ReactMethod
   fun refreshNotificationPermissionStatus() {
     Maestra.updateNotificationPermissionStatus(
       context = reactApplicationContext.applicationContext,

@@ -211,6 +211,11 @@ class MaestraSdk: NSObject {
         }
     }
 
+    @objc(pushDelivered:)
+    func pushDelivered(_ uniqKey: String) {
+        Maestra.shared.pushDelivered(uniqueKey: uniqKey)
+    }
+
     @objc
     func refreshNotificationPermissionStatus() {
         Maestra.shared.refreshNotificationPermissionStatus()
