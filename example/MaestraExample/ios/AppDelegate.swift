@@ -9,6 +9,7 @@ import MaestraSdk
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
 
+    // RN 0.74 RCTDeviceInfo reads UIApplication.delegate.window; SceneDelegate sets it
     var window: UIWindow?
     var bridge: RCTBridge!
 
@@ -20,15 +21,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         UNUserNotificationCenter.current().delegate = self
 
         // Setting up React Native bridge
+        // The window and root view are created in SceneDelegate
         bridge = RCTBridge(delegate: self, launchOptions: launchOptions)
-        let rootView = RCTRootView(bridge: bridge, moduleName: "MaestraExample", initialProperties: nil)
-
-        // Configuring the application window
-        self.window = UIWindow(frame: UIScreen.main.bounds)
-        let rootViewController = UIViewController()
-        rootViewController.view = rootView
-        self.window!.rootViewController = rootViewController
-        self.window!.makeKeyAndVisible()
 
         // https://developers.maestra.io/docs/react-native-sdk
         // Tracking app launch for analytics
@@ -59,15 +53,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     // Updating APNS token in Maestra
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         Maestra.shared.apnsTokenUpdate(deviceToken: deviceToken)
-    }
-
-    // Handling Universal Links
-    // https://developers.maestra.io/docs/universal-links
-    func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
-        let trackVisitData = TrackVisitData()
-        trackVisitData.universalLink = userActivity
-        Maestra.shared.track(data: trackVisitData)
-        return true
     }
 
     // Displaying notifications when the app is active
