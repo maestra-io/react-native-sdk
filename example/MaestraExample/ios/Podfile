@@ -10,18 +10,10 @@ end
 node_require('react-native/scripts/react_native_pods.rb')
 node_require('react-native-permissions/scripts/setup.rb')
 
-# The Maestra 3.0 pods require iOS 15.0, above React Native's min_ios_version_supported (13.4).
-platform :ios, '15.0'
+platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
 setup_permissions(['Notifications'])
-
-# The Maestra pods come from the CocoaPods trunk. To test against a local clone of
-# https://github.com/maestra-io/ios-sdk instead: MAESTRA_IOS_SDK_PATH=/path/to/ios-sdk pod install
-def maestra_pod(name)
-  local_path = ENV['MAESTRA_IOS_SDK_PATH']
-  local_path ? pod(name, :path => local_path) : pod(name)
-end
 
 linkage = ENV['USE_FRAMEWORKS']
 if linkage != nil
@@ -29,6 +21,8 @@ if linkage != nil
   use_frameworks! :linkage => linkage.to_sym
 end
 
+# The Maestra iOS SDK comes through Swift Package Manager: the MaestraSdk pod declares it with spm_dependency,
+# and the notification extensions link MaestraNotificationsService / MaestraNotificationsContent in the Xcode project.
 target 'MaestraExample' do
   config = use_native_modules!
 
@@ -38,23 +32,7 @@ target 'MaestraExample' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  maestra_pod 'Maestra'
-  maestra_pod 'MaestraLogger'
-
-target 'MaestraNotificationServiceExtension' do
-     maestra_pod 'MaestraNotifications'
-  end
-
-target 'MaestraNotificationContentExtension' do
-   maestra_pod 'MaestraNotifications'
-  end
-
   post_install do |installer|
-    installer.pods_project.targets.each do |target|
-       target.build_configurations.each do |config|
-         config.build_settings['APPLICATION_EXTENSION_API_ONLY'] = 'No'
-       end
-     end
     react_native_post_install(
       installer,
       config[:reactNativePath],
@@ -62,4 +40,3 @@ target 'MaestraNotificationContentExtension' do
     )
   end
 end
-

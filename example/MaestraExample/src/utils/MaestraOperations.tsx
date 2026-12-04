@@ -1,5 +1,5 @@
 import MaestraSdk, { LogLevel } from 'maestra-sdk'
-import Snackbar from 'react-native-snackbar'
+import { Snackbar } from 'react-native-snackbar'
 import { Alert } from 'react-native'
 
 // Define the operation names

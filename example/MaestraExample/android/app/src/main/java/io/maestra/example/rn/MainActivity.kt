@@ -6,7 +6,7 @@ import android.os.Bundle
 import io.maestra.mobile_sdk.Maestra
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
-import com.facebook.react.ReactInstanceManager
+import com.facebook.react.ReactInstanceEventListener
 import com.facebook.react.bridge.ReactContext
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
@@ -32,20 +32,19 @@ class MainActivity : ReactActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val reactInstanceManager = getReactNativeHost().getReactInstanceManager();
-        val reactContext = reactInstanceManager.getCurrentReactContext();
+        val reactHost = getReactHost()
+        val reactContext = reactHost.currentReactContext
 
         // Initialize and send intent if React context is already available
         // https://developers.maestra.io/docs/5-navigating-push-notification-clicks
         if (reactContext != null) {
-            initializeAndSentIntent(reactContext);
+            initializeAndSentIntent(reactContext)
         } else {
             // Add listener to initialize and send intent once React context is initialized
-            reactInstanceManager.addReactInstanceEventListener(object :
-                ReactInstanceManager.ReactInstanceEventListener {
+            reactHost.addReactInstanceEventListener(object : ReactInstanceEventListener {
                 override fun onReactContextInitialized(context: ReactContext) {
                     initializeAndSentIntent(context)
-                    reactInstanceManager.removeReactInstanceEventListener(this)
+                    reactHost.removeReactInstanceEventListener(this)
                 }
             })
         }

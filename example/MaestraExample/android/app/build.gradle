@@ -6,10 +6,10 @@ apply plugin: 'kotlin-android'
 
 
 react {
-
+  autolinkLibrariesWithApp()
 }
 def enableProguardInReleaseBuilds = false
-def jscFlavor = 'org.webkit:android-jsc:+'
+def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
 android {
   ndkVersion rootProject.ext.ndkVersion
@@ -39,14 +39,13 @@ android {
     release {
       signingConfig signingConfigs.debug
       minifyEnabled enableProguardInReleaseBuilds
-      proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+      proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
     }
   }
 }
 
 dependencies {
   implementation("com.facebook.react:react-android")
-  implementation "com.facebook.react:react-native:0.74.0"
 
   // Integration of Maestra SDK and necessary Firebase services for mobile push notifications functionality
   implementation platform('com.google.firebase:firebase-bom:29.3.1')
@@ -63,6 +62,4 @@ dependencies {
     implementation jscFlavor
   }
 }
-
-apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
 

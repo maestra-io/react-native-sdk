@@ -5,7 +5,8 @@ import React
 class NotificationModule: RCTEventEmitter {
 
   static let suiteName = "group.io.maestra.io.maestra.example.rn"
-  private var hasListeners = false
+  // Posted by AppDelegate: without the bridge there is no handle on this module's instance
+  static let newNotification = Notification.Name("MaestraExampleNewNotification")
 
   override static func requiresMainQueueSetup() -> Bool {
     return true
@@ -31,17 +32,15 @@ class NotificationModule: RCTEventEmitter {
   }
 
   override func startObserving() {
-    hasListeners = true
+    NotificationCenter.default.addObserver(self, selector: #selector(notifyReactNative), name: NotificationModule.newNotification, object: nil)
   }
 
   override func stopObserving() {
-    hasListeners = false
+    NotificationCenter.default.removeObserver(self, name: NotificationModule.newNotification, object: nil)
   }
 
   // send event about new notification
-  func notifyReactNative() {
-    if hasListeners {
-      sendEvent(withName: "newNotification", body: nil)
-    }
+  @objc private func notifyReactNative() {
+    sendEvent(withName: "newNotification", body: nil)
   }
 }

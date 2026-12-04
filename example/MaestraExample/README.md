@@ -26,18 +26,12 @@ To run the example application with functioning mobile push notifications (compl
 
 8) Run in-app and send mobile push
 
-## Building before the native SDKs are published
+## Native SDKs
 
-The example uses the SDK from this repository (`"maestra-sdk": "file:../.."`). The native Maestra SDKs it depends on
-are not on CocoaPods trunk or Maven Central yet, so build them locally first:
+The example runs on React Native 0.88 (New Architecture) and uses the SDK from this repository (`"maestra-sdk": "file:../.."`).
 
-- Android: in a clone of [maestra-io/android-sdk](https://github.com/maestra-io/android-sdk) run
-  `./gradlew publishToMavenLocal`. The SDK's `android/build.gradle` and this app both read `mavenLocal()`.
-- iOS: point CocoaPods at a clone of [maestra-io/ios-sdk](https://github.com/maestra-io/ios-sdk):
-  `MAESTRA_IOS_SDK_PATH=/path/to/ios-sdk pod install`.
-
-## Pinned dependencies
-
-- `react-native-permissions` is pinned to 5.6.0: 5.6.1+ raises the pod's deployment target to iOS 15.1, above the
-  15.0 that this app and `MaestraSdk` target.
-- `react-native-safe-area-context` is pinned to 4.10.9: 4.9.x does not compile against React Native 0.74 on Android.
+- iOS: the Maestra iOS SDK comes through Swift Package Manager from https://github.com/maestra-io/ios-sdk (4.x). The
+  `MaestraSdk` pod adds the `Maestra` product during `pod install`; the notification extensions link
+  `MaestraNotificationsService` and `MaestraNotificationsContent` directly in `MaestraExample.xcodeproj` and are not
+  part of the `Podfile`.
+- Android: `io.maestra` artifacts are resolved from Maven Central.
