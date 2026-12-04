@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.1.0] - 2026-12-04
+
+### Changes
+- iOS code can use the type names of Maestra iOS SDK 4.0 through `import MaestraSdk`: `MaestraConfiguration`, `MaestraDate`, `MaestraDatabaseError`, `MaestraPushNotification`, `MaestraAps`, `MaestraApsAlert`, `MaestraPushNotificationButton`. They are aliases of the `MB*` types, so code written with them needs no changes when moving to `maestra-sdk` 4.0.0. The `MB*` names keep working.
+- Still built on pods `Maestra` and `MaestraNotifications` 3.0.0. Android and JS are unchanged.
+
 ## [3.0.1] - 2026-12-04
 
 ### Fixed
