@@ -15,8 +15,12 @@ Pod::Spec.new do |s|
 
   s.source_files = "ios/**/*.{h,m,mm,swift}"
 
-  s.dependency "Maestra", "3.0.0"
-  s.dependency "MaestraNotifications", "3.0.0"
+  # The Maestra iOS SDK ships through Swift Package Manager only from 4.0.0 on; spm_dependency is React Native's (>= 0.75) helper.
+  spm_dependency(s,
+    url: "https://github.com/maestra-io/ios-sdk.git",
+    requirement: { kind: "upToNextMajorVersion", minimumVersion: "4.0.0" },
+    products: ["Maestra"]
+  )
 
   # Only this call defines RCT_NEW_ARCH_ENABLED for the pod, which MaestraEmbeddedBlockView.mm splits on.
   if respond_to?(:install_modules_dependencies, true)

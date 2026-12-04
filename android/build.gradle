@@ -127,7 +127,7 @@ dependencies {
   // noinspection GradleDynamicVersion
   api 'com.facebook.react:react-native:+'
   implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
-  api 'io.maestra:mobile-sdk:3.0.1'
+  api 'io.maestra:mobile-sdk:4.0.0'
   implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.8.7"
-  compileOnly 'io.maestra:maestra-common:3.0.1'
+  compileOnly 'io.maestra:maestra-common:4.0.0'
 }

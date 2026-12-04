@@ -1,7 +1,7 @@
 {
   "name": "maestra-sdk",
-  "version": "3.0.1",
-  "target-version": "3.0.1",
+  "version": "4.0.0",
+  "target-version": "4.0.0",
   "description": "SDK for integration React Native mobile apps with Maestra",
   "license": "SEE LICENSE IN LICENSE",
   "main": "lib/commonjs/index",
@@ -71,7 +71,7 @@
   },
   "peerDependencies": {
     "react": "*",
-    "react-native": ">=0.71"
+    "react-native": ">=0.76"
   },
   "codegenConfig": {
     "name": "MaestraSdkSpec",

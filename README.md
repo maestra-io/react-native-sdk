@@ -6,6 +6,12 @@ The Maestra SDK allows developers to integrate mobile push notifications, in-app
 
 These instructions will help you integrate the Maestra SDK into your React Native app.
 
+### Requirements
+
+- React Native 0.76 or later.
+- iOS 15.0 or later. Xcode with Swift Package Manager support (the iOS SDK is distributed through Swift Package Manager only).
+- Android: `mavenCentral()` in your project's repositories.
+
 ### Installation
 
 Add the package:
@@ -16,13 +22,22 @@ npm install maestra-sdk
 yarn add maestra-sdk
 ```
 
-iOS: install the pods. The SDK requires iOS 15.0 or later, so set `platform :ios, '15.0'` (or higher) in your `Podfile`.
+iOS: install the pods. The `MaestraSdk` pod pulls the [Maestra iOS SDK](https://github.com/maestra-io/ios-sdk) 4.x through Swift Package Manager (React Native's `spm_dependency`), so there is no `Maestra` pod to add. Make sure your `Podfile` targets iOS 15.0 or later.
 
 ```sh
 cd ios && pod install
 ```
 
-Android: no extra setup. The native SDK is resolved from Maven Central, so make sure `mavenCentral()` is in your project's repositories.
+iOS notification extensions (rich push): in Xcode, choose **File → Add Package Dependencies...**, enter `https://github.com/maestra-io/ios-sdk`, pick **Up to Next Major Version** from `4.0.0`, and add the products to the extension targets:
+
+- `MaestraNotificationsService` to the Notification Service Extension;
+- `MaestraNotificationsContent` to the Notification Content Extension.
+
+Then `import MaestraNotifications` in the extension code. Do not add the extensions to your `Podfile`.
+
+Migrating from 3.x: remove `pod 'MaestraNotifications'` (and any `pod 'Maestra'`) from your `Podfile`, link the extension products as above, and rename the iOS types you use (`MBConfiguration` → `MaestraConfiguration` and the like, see the [CHANGELOG](CHANGELOG.md)). If your app shipped with the pre-rename SDK, set the `MaestraLegacyAppGroup` key in the Info.plist of the app and of both extensions to the App Group it used, so the SDK carries the stored data over.
+
+Android: no extra setup. The native SDK (`io.maestra:mobile-sdk` 4.0.0) is resolved from Maven Central, so make sure `mavenCentral()` is in your project's repositories.
 
 ### Initialization
 

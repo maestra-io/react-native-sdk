@@ -66,7 +66,7 @@ class MaestraSdk: NSObject {
         do {
             let payload = try JSONDecoder().decode(PayloadData.self, from: payloadString.data(using: .utf8)!)
 
-            let configuration = try MBConfiguration(
+            let configuration = try MaestraConfiguration(
                 endpoint: payload.endpointId,
                 domain: payload.domain,
                 operationsDomain: payload.operationsDomain,
@@ -209,11 +209,6 @@ class MaestraSdk: NSObject {
         } catch {
             reject("Error", error.localizedDescription, error)
         }
-    }
-
-    @objc(pushDelivered:)
-    func pushDelivered(_ uniqKey: String) {
-        Maestra.shared.pushDelivered(uniqueKey: uniqKey)
     }
 
     @objc
