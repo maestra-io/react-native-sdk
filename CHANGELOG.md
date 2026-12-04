@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.0.0] - 2026-12-04
+
+### Breaking
+- iOS: the Maestra iOS SDK 4.0.0 comes through Swift Package Manager (`https://github.com/maestra-io/ios-sdk`, up to next major from 4.0.0). The `MaestraSdk` pod declares it with React Native's `spm_dependency`; the `Maestra` and `MaestraNotifications` pods are no longer used.
+- React Native 0.87 or later is required: older versions' `spm_dependency` corrupts the Pods project when it adds the Swift package.
+- iOS SDK types are renamed: `MBConfiguration` → `MaestraConfiguration`, `MBDate` → `MaestraDate`, `MBDatabaseError` → `MaestraDatabaseError`, `MBPushNotification` → `MaestraPushNotification`, `MBAps` → `MaestraAps`, `MBApsAlert` → `MaestraApsAlert`, `MBPushNotificationButton` → `MaestraPushNotificationButton`, `MBLogger` → `MaestraSDKLogger`. Update native code that uses them.
+- Notification extensions link the Swift package products instead of `pod 'MaestraNotifications'`: `MaestraNotificationsService` for the Notification Service Extension and `MaestraNotificationsContent` for the Notification Content Extension.
+- Apps migrating from the pre-rename SDK must set the `MaestraLegacyAppGroup` Info.plist key (app and both extensions) to their previous App Group so the SDK migrates the stored data; without it no migration happens.
+- Android: built on `io.maestra:mobile-sdk` 4.0.0.
+
+### Fixed
+- Android: the main activity is recognised when the launcher is an `activity-alias` (its `targetActivity` is resolved).
+
 ## [3.0.1] - 2026-12-04
 
 ### Fixed

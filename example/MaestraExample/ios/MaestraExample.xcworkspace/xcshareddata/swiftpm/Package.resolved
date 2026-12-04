@@ -1,14 +1,15 @@
 {
+  "originHash" : "a4b535ec0bcaabee4c0cbedd6eedb07cb3025b3042ad9b301af6e950c70c79f9",
   "pins" : [
     {
       "identity" : "ios-sdk",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/maestra-io/ios-sdk",
       "state" : {
-        "revision" : "2abea8d57a51ba9888d6d26cb6eb931ef3a933df",
-        "version" : "2.16.0"
+        "revision" : "4590bab56474cc704c389d43c6204072a24244f4",
+        "version" : "4.0.0"
       }
     }
   ],
-  "version" : 2
+  "version" : 3
 }

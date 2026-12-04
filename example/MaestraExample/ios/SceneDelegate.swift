@@ -1,24 +1,29 @@
 import UIKit
 import React
+import React_RCTAppDelegate
+import ReactAppDependencyProvider
 import Maestra
 
-class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate {
 
     var window: UIWindow?
+    var reactNativeFactory: RCTReactNativeFactory?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        guard let windowScene = scene as? UIWindowScene,
-              let bridge = (UIApplication.shared.delegate as? AppDelegate)?.bridge else { return }
+        guard let windowScene = scene as? UIWindowScene else { return }
 
-        let rootView = RCTRootView(bridge: bridge, moduleName: "MaestraExample", initialProperties: nil)
-        let rootViewController = UIViewController()
-        rootViewController.view = rootView
+        dependencyProvider = RCTAppDependencyProvider()
+        reactNativeFactory = RCTReactNativeFactory(delegate: self)
 
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = rootViewController
-        window.makeKeyAndVisible()
         self.window = window
         (UIApplication.shared.delegate as? AppDelegate)?.window = window
+
+        reactNativeFactory?.startReactNative(
+            withModuleName: "MaestraExample",
+            in: window,
+            connectionOptions: connectionOptions
+        )
 
         // Under the scene lifecycle a universal link that cold-starts the app arrives here,
         // not in application(_:continue:restorationHandler:)
@@ -31,6 +36,14 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     // https://developers.maestra.io/docs/universal-links
     func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
         trackUniversalLink(userActivity)
+    }
+
+    override func bundleURL() -> URL? {
+        #if DEBUG
+        RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
+        #else
+        Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+        #endif
     }
 
     private func trackUniversalLink(_ userActivity: NSUserActivity) {

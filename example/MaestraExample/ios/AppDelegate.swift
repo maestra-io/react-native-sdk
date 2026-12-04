@@ -6,12 +6,11 @@ import MaestraSdk
 
 
 // https://developers.maestra.io/docs/41-ios-sending-push-notifications
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
 
-    // RN 0.74 RCTDeviceInfo reads UIApplication.delegate.window; SceneDelegate sets it
+    // React Native reads UIApplication.delegate.window (RCTDeviceInfo, RCTKeyWindow); SceneDelegate sets it
     var window: UIWindow?
-    var bridge: RCTBridge!
 
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -20,9 +19,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         // This enables the AppDelegate to respond to notification events
         UNUserNotificationCenter.current().delegate = self
 
-        // Setting up React Native bridge
-        // The window and root view are created in SceneDelegate
-        bridge = RCTBridge(delegate: self, launchOptions: launchOptions)
+        // React Native, the window and the root view are created in SceneDelegate
 
         // https://developers.maestra.io/docs/react-native-sdk
         // Tracking app launch for analytics
@@ -40,9 +37,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         return true
     }
     func notifyReactNative() {
-      if let bridge = bridge, let eventEmitter = bridge.module(for: NotificationModule.self) as? NotificationModule {
-      eventEmitter.notifyReactNative()
-      }
+        NotificationCenter.default.post(name: NotificationModule.newNotification, object: nil)
     }
     // Handling remote notification fetch completion
     func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
@@ -77,20 +72,4 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 
         completionHandler()
     }
-}
-
-extension AppDelegate: RCTBridgeDelegate {
-    func sourceURL(for bridge: RCTBridge!) -> URL! {
-        #if DEBUG
-            return RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
-        #else
-            return Bundle.main.url(forResource: "main", withExtension: "jsbundle")
-        #endif
-    }
-
-    func extraModules(for bridge: RCTBridge!) -> [RCTBridgeModule]! {
-      var modules = [RCTBridgeModule]()
-      modules.append(NotificationModule())
-      return modules
-   }
 }

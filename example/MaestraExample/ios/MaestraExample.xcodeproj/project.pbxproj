@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		02ADDBF8A19984F9D26FCB4E /* libPods-MaestraExample-MaestraNotificationServiceExtension.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9D15FE27D8E0EFFC720594B8 /* libPods-MaestraExample-MaestraNotificationServiceExtension.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		3A027BAC2C3BF24F005415BB /* NotificationModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A027BAB2C3BF24F005415BB /* NotificationModule.swift */; };
 		3A027BAE2C3BFC4D005415BB /* NotificationModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 3A027BAD2C3BFC4D005415BB /* NotificationModule.m */; };
@@ -23,9 +22,10 @@
 		3ACCD52F2B736C0000C94F45 /* MaestraNotificationContentExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3ACCD5212B736C0000C94F45 /* MaestraNotificationContentExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3B5CE1A12D0F00000000A001 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B5CE1A02D0F00000000A001 /* SceneDelegate.swift */; };
 		47632DE92EBB68C1005CF203 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 47632DE82EBB68C1005CF203 /* PrivacyInfo.xcprivacy */; };
+		550247DF257CF4058E8181B9 /* MaestraNotificationsContent in Frameworks */ = {isa = PBXBuildFile; productRef = F3219D84C86D4722AA0AA6C0 /* MaestraNotificationsContent */; };
 		6FA2F0A6E649B5D37A50E5DF /* libPods-MaestraExample.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 225AB1FB2853D87400D56406 /* libPods-MaestraExample.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		D12DD691CE76549C9A289F4A /* libPods-MaestraExample-MaestraNotificationContentExtension.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F94D0E16F83CA4229F8935E5 /* libPods-MaestraExample-MaestraNotificationContentExtension.a */; };
+		A94ABD9710EE857BA365BD03 /* MaestraNotificationsService in Frameworks */ = {isa = PBXBuildFile; productRef = D6569512EAEBCCD8F4145CEC /* MaestraNotificationsService */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -64,7 +64,6 @@
 		13B07F961A680F5B00A75B9A /* MaestraExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MaestraExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = MaestraExample/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = MaestraExample/Info.plist; sourceTree = "<group>"; };
-		22407D2A15E8083A8FEC02A6 /* Pods-MaestraExample-MaestraNotificationServiceExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MaestraExample-MaestraNotificationServiceExtension.release.xcconfig"; path = "Target Support Files/Pods-MaestraExample-MaestraNotificationServiceExtension/Pods-MaestraExample-MaestraNotificationServiceExtension.release.xcconfig"; sourceTree = "<group>"; };
 		225AB1FB2853D87400D56406 /* libPods-MaestraExample.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-MaestraExample.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3A027BAB2C3BF24F005415BB /* NotificationModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationModule.swift; sourceTree = "<group>"; };
 		3A027BAD2C3BFC4D005415BB /* NotificationModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NotificationModule.m; sourceTree = "<group>"; };
@@ -86,19 +85,14 @@
 		3ACCD52C2B736C0000C94F45 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		3ACCD5332B736C3600C94F45 /* MaestraNotificationContentExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MaestraNotificationContentExtension.entitlements; sourceTree = "<group>"; };
 		3B5CE1A02D0F00000000A001 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		443E0C92268BE125C44414DB /* Pods-MaestraExample-MaestraNotificationServiceExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MaestraExample-MaestraNotificationServiceExtension.debug.xcconfig"; path = "Target Support Files/Pods-MaestraExample-MaestraNotificationServiceExtension/Pods-MaestraExample-MaestraNotificationServiceExtension.debug.xcconfig"; sourceTree = "<group>"; };
-		47152D5D7BA14904B8BB519A /* Pods-MaestraExample-MaestraNotificationContentExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MaestraExample-MaestraNotificationContentExtension.release.xcconfig"; path = "Target Support Files/Pods-MaestraExample-MaestraNotificationContentExtension/Pods-MaestraExample-MaestraNotificationContentExtension.release.xcconfig"; sourceTree = "<group>"; };
 		47632DE82EBB68C1005CF203 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = MaestraExample/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		47AD8F18AB85B027D3981AE3 /* Pods-MaestraExample.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MaestraExample.debug.xcconfig"; path = "Target Support Files/Pods-MaestraExample/Pods-MaestraExample.debug.xcconfig"; sourceTree = "<group>"; };
 		52276FFC6E12FB80FA062002 /* libPods-MaestraExample-MaestraExampleTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-MaestraExample-MaestraExampleTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		6A5E00695C40D3AAF012A013 /* Pods-MaestraExample-MaestraNotificationContentExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MaestraExample-MaestraNotificationContentExtension.debug.xcconfig"; path = "Target Support Files/Pods-MaestraExample-MaestraNotificationContentExtension/Pods-MaestraExample-MaestraNotificationContentExtension.debug.xcconfig"; sourceTree = "<group>"; };
 		7C9B1AB452318FACF263915A /* Pods-MaestraExample-MaestraExampleTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MaestraExample-MaestraExampleTests.debug.xcconfig"; path = "Target Support Files/Pods-MaestraExample-MaestraExampleTests/Pods-MaestraExample-MaestraExampleTests.debug.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = MaestraExample/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		9ABBD839E3E6A51E4E16FF8A /* Pods-MaestraExample-MaestraExampleTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MaestraExample-MaestraExampleTests.release.xcconfig"; path = "Target Support Files/Pods-MaestraExample-MaestraExampleTests/Pods-MaestraExample-MaestraExampleTests.release.xcconfig"; sourceTree = "<group>"; };
-		9D15FE27D8E0EFFC720594B8 /* libPods-MaestraExample-MaestraNotificationServiceExtension.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-MaestraExample-MaestraNotificationServiceExtension.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D009D088786908D92141A4EF /* Pods-MaestraExample.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MaestraExample.release.xcconfig"; path = "Target Support Files/Pods-MaestraExample/Pods-MaestraExample.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		F94D0E16F83CA4229F8935E5 /* libPods-MaestraExample-MaestraNotificationContentExtension.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-MaestraExample-MaestraNotificationContentExtension.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -114,7 +108,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				02ADDBF8A19984F9D26FCB4E /* libPods-MaestraExample-MaestraNotificationServiceExtension.a in Frameworks */,
+				A94ABD9710EE857BA365BD03 /* MaestraNotificationsService in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -124,7 +118,7 @@
 			files = (
 				3ACCD5252B736C0000C94F45 /* UserNotificationsUI.framework in Frameworks */,
 				3ACCD5232B736C0000C94F45 /* UserNotifications.framework in Frameworks */,
-				D12DD691CE76549C9A289F4A /* libPods-MaestraExample-MaestraNotificationContentExtension.a in Frameworks */,
+				550247DF257CF4058E8181B9 /* MaestraNotificationsContent in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -152,8 +146,6 @@
 				3ACCD5222B736C0000C94F45 /* UserNotifications.framework */,
 				3ACCD5242B736C0000C94F45 /* UserNotificationsUI.framework */,
 				225AB1FB2853D87400D56406 /* libPods-MaestraExample.a */,
-				F94D0E16F83CA4229F8935E5 /* libPods-MaestraExample-MaestraNotificationContentExtension.a */,
-				9D15FE27D8E0EFFC720594B8 /* libPods-MaestraExample-MaestraNotificationServiceExtension.a */,
 				52276FFC6E12FB80FA062002 /* libPods-MaestraExample-MaestraExampleTests.a */,
 			);
 			name = Frameworks;
@@ -232,10 +224,6 @@
 			children = (
 				47AD8F18AB85B027D3981AE3 /* Pods-MaestraExample.debug.xcconfig */,
 				D009D088786908D92141A4EF /* Pods-MaestraExample.release.xcconfig */,
-				6A5E00695C40D3AAF012A013 /* Pods-MaestraExample-MaestraNotificationContentExtension.debug.xcconfig */,
-				47152D5D7BA14904B8BB519A /* Pods-MaestraExample-MaestraNotificationContentExtension.release.xcconfig */,
-				443E0C92268BE125C44414DB /* Pods-MaestraExample-MaestraNotificationServiceExtension.debug.xcconfig */,
-				22407D2A15E8083A8FEC02A6 /* Pods-MaestraExample-MaestraNotificationServiceExtension.release.xcconfig */,
 				7C9B1AB452318FACF263915A /* Pods-MaestraExample-MaestraExampleTests.debug.xcconfig */,
 				9ABBD839E3E6A51E4E16FF8A /* Pods-MaestraExample-MaestraExampleTests.release.xcconfig */,
 			);
@@ -273,17 +261,18 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3ACCD5182B72826700C94F45 /* Build configuration list for PBXNativeTarget "MaestraNotificationServiceExtension" */;
 			buildPhases = (
-				BB94577F9CEF35A19AF88E65 /* [CP] Check Pods Manifest.lock */,
 				3ACCD5092B72826700C94F45 /* Sources */,
 				3ACCD50A2B72826700C94F45 /* Frameworks */,
 				3ACCD50B2B72826700C94F45 /* Resources */,
-				AD83F95C50076931D99CBC72 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = MaestraNotificationServiceExtension;
+			packageProductDependencies = (
+				D6569512EAEBCCD8F4145CEC /* MaestraNotificationsService */,
+			);
 			productName = MaestraNotificationServiceExtension;
 			productReference = 3ACCD50D2B72826700C94F45 /* MaestraNotificationServiceExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -292,17 +281,18 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3ACCD5302B736C0000C94F45 /* Build configuration list for PBXNativeTarget "MaestraNotificationContentExtension" */;
 			buildPhases = (
-				825E32217C33F3E46D98C044 /* [CP] Check Pods Manifest.lock */,
 				3ACCD51D2B736C0000C94F45 /* Sources */,
 				3ACCD51E2B736C0000C94F45 /* Frameworks */,
 				3ACCD51F2B736C0000C94F45 /* Resources */,
-				58484C3AE5F40E309CBD6E39 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = MaestraNotificationContentExtension;
+			packageProductDependencies = (
+				F3219D84C86D4722AA0AA6C0 /* MaestraNotificationsContent */,
+			);
 			productName = MaestraNotificationContentExtension;
 			productReference = 3ACCD5212B736C0000C94F45 /* MaestraNotificationContentExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -337,6 +327,9 @@
 				Base,
 			);
 			mainGroup = 83CBB9F61A601CBA00E9B192;
+			packageReferences = (
+				BDCB6742BD4D194025036ED2 /* XCRemoteSwiftPackageReference "ios-sdk" */,
+			);
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -426,45 +419,6 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MaestraExample/Pods-MaestraExample-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		58484C3AE5F40E309CBD6E39 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MaestraExample-MaestraNotificationContentExtension/Pods-MaestraExample-MaestraNotificationContentExtension-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MaestraExample-MaestraNotificationContentExtension/Pods-MaestraExample-MaestraNotificationContentExtension-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MaestraExample-MaestraNotificationContentExtension/Pods-MaestraExample-MaestraNotificationContentExtension-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		825E32217C33F3E46D98C044 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-MaestraExample-MaestraNotificationContentExtension-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
 		8E019B37E96D1FA7BDDE35FA /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -481,45 +435,6 @@
 			);
 			outputPaths = (
 				"$(DERIVED_FILE_DIR)/Pods-MaestraExample-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		AD83F95C50076931D99CBC72 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MaestraExample-MaestraNotificationServiceExtension/Pods-MaestraExample-MaestraNotificationServiceExtension-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MaestraExample-MaestraNotificationServiceExtension/Pods-MaestraExample-MaestraNotificationServiceExtension-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MaestraExample-MaestraNotificationServiceExtension/Pods-MaestraExample-MaestraNotificationServiceExtension-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		BB94577F9CEF35A19AF88E65 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-MaestraExample-MaestraNotificationServiceExtension-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -643,7 +558,6 @@
 		};
 		3ACCD5162B72826700C94F45 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 443E0C92268BE125C44414DB /* Pods-MaestraExample-MaestraNotificationServiceExtension.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -688,7 +602,6 @@
 		};
 		3ACCD5172B72826700C94F45 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 22407D2A15E8083A8FEC02A6 /* Pods-MaestraExample-MaestraNotificationServiceExtension.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -732,7 +645,6 @@
 		};
 		3ACCD5312B736C0000C94F45 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6A5E00695C40D3AAF012A013 /* Pods-MaestraExample-MaestraNotificationContentExtension.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = YES;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -776,7 +688,6 @@
 		};
 		3ACCD5322B736C0000C94F45 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 47152D5D7BA14904B8BB519A /* Pods-MaestraExample-MaestraNotificationContentExtension.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = YES;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -868,7 +779,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD = "";
 				LDPLUSPLUS = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -882,21 +793,26 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_CFLAGS = "$(inherited)";
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
 				);
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					" ",
 				);
+				PODFILE_DIR = "$(SRCROOT)";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
 				USE_HERMES = true;
 			};
 			name = Debug;
@@ -945,7 +861,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD = "";
 				LDPLUSPLUS = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -958,18 +874,23 @@
 					"\"$(inherited)\"",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_CFLAGS = "$(inherited)";
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
 				);
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					" ",
 				);
+				PODFILE_DIR = "$(SRCROOT)";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -1017,6 +938,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BDCB6742BD4D194025036ED2 /* XCRemoteSwiftPackageReference "ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/maestra-io/ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D6569512EAEBCCD8F4145CEC /* MaestraNotificationsService */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BDCB6742BD4D194025036ED2 /* XCRemoteSwiftPackageReference "ios-sdk" */;
+			productName = MaestraNotificationsService;
+		};
+		F3219D84C86D4722AA0AA6C0 /* MaestraNotificationsContent */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BDCB6742BD4D194025036ED2 /* XCRemoteSwiftPackageReference "ios-sdk" */;
+			productName = MaestraNotificationsContent;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
 }
