@@ -4,7 +4,7 @@
 
 ### Breaking
 - iOS: the Maestra iOS SDK 4.0.0 comes through Swift Package Manager (`https://github.com/maestra-io/ios-sdk`, up to next major from 4.0.0). The `MaestraSdk` pod declares it with React Native's `spm_dependency`; the `Maestra` and `MaestraNotifications` pods are no longer used.
-- React Native 0.76 or later is required (`spm_dependency` needs 0.75+).
+- React Native 0.87 or later is required: older versions' `spm_dependency` corrupts the Pods project when it adds the Swift package.
 - iOS SDK types are renamed: `MBConfiguration` → `MaestraConfiguration`, `MBDate` → `MaestraDate`, `MBDatabaseError` → `MaestraDatabaseError`, `MBPushNotification` → `MaestraPushNotification`, `MBAps` → `MaestraAps`, `MBApsAlert` → `MaestraApsAlert`, `MBPushNotificationButton` → `MaestraPushNotificationButton`, `MBLogger` → `MaestraSDKLogger`. Update native code that uses them.
 - `pushDelivered` is removed from the JS API and the native modules. It was deprecated and did nothing on iOS.
 - Notification extensions link the Swift package products instead of `pod 'MaestraNotifications'`: `MaestraNotificationsService` for the Notification Service Extension and `MaestraNotificationsContent` for the Notification Content Extension.

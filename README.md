@@ -8,7 +8,7 @@ These instructions will help you integrate the Maestra SDK into your React Nativ
 
 ### Requirements
 
-- React Native 0.76 or later.
+- React Native 0.87 or later.
 - iOS 15.0 or later. Xcode with Swift Package Manager support (the iOS SDK is distributed through Swift Package Manager only).
 - Android: `mavenCentral()` in your project's repositories.
 
