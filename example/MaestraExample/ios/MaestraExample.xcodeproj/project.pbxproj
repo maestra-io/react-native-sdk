@@ -21,6 +21,7 @@
 		3ACCD5252B736C0000C94F45 /* UserNotificationsUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3ACCD5242B736C0000C94F45 /* UserNotificationsUI.framework */; };
 		3ACCD5282B736C0000C94F45 /* NotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACCD5272B736C0000C94F45 /* NotificationViewController.swift */; };
 		3ACCD52F2B736C0000C94F45 /* MaestraNotificationContentExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3ACCD5212B736C0000C94F45 /* MaestraNotificationContentExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3B5CE1A12D0F00000000A001 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B5CE1A02D0F00000000A001 /* SceneDelegate.swift */; };
 		47632DE92EBB68C1005CF203 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 47632DE82EBB68C1005CF203 /* PrivacyInfo.xcprivacy */; };
 		6FA2F0A6E649B5D37A50E5DF /* libPods-MaestraExample.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 225AB1FB2853D87400D56406 /* libPods-MaestraExample.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
@@ -84,6 +85,7 @@
 		3ACCD5272B736C0000C94F45 /* NotificationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationViewController.swift; sourceTree = "<group>"; };
 		3ACCD52C2B736C0000C94F45 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		3ACCD5332B736C3600C94F45 /* MaestraNotificationContentExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MaestraNotificationContentExtension.entitlements; sourceTree = "<group>"; };
+		3B5CE1A02D0F00000000A001 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		443E0C92268BE125C44414DB /* Pods-MaestraExample-MaestraNotificationServiceExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MaestraExample-MaestraNotificationServiceExtension.debug.xcconfig"; path = "Target Support Files/Pods-MaestraExample-MaestraNotificationServiceExtension/Pods-MaestraExample-MaestraNotificationServiceExtension.debug.xcconfig"; sourceTree = "<group>"; };
 		47152D5D7BA14904B8BB519A /* Pods-MaestraExample-MaestraNotificationContentExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MaestraExample-MaestraNotificationContentExtension.release.xcconfig"; path = "Target Support Files/Pods-MaestraExample-MaestraNotificationContentExtension/Pods-MaestraExample-MaestraNotificationContentExtension.release.xcconfig"; sourceTree = "<group>"; };
 		47632DE82EBB68C1005CF203 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = MaestraExample/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -138,6 +140,7 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				3A88FC082B6BDF360046E687 /* AppDelegate.swift */,
+				3B5CE1A02D0F00000000A001 /* SceneDelegate.swift */,
 			);
 			name = MaestraExample;
 			sourceTree = "<group>";
@@ -532,6 +535,7 @@
 			files = (
 				3A027BAE2C3BFC4D005415BB /* NotificationModule.m in Sources */,
 				3A88FC092B6BDF360046E687 /* AppDelegate.swift in Sources */,
+				3B5CE1A12D0F00000000A001 /* SceneDelegate.swift in Sources */,
 				3A88FC072B6BDD900046E687 /* Swift.swift in Sources */,
 				3A027BAC2C3BF24F005415BB /* NotificationModule.swift in Sources */,
 			);
