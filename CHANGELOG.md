@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.0.1] - 2026-12-04
+
+### Fixed
+- iOS `updateToken` sent a wrongly encoded APNs token: the hex string was passed to the native SDK as its UTF-8 bytes, so APNs rejected it (`BadDeviceToken`) and it overwrote a correctly registered token. The string is now decoded from hex; a string that is not even-length hex is rejected and the token is left unchanged.
+
 ## [3.0.0] - 2026-12-01
 
 ### Changes

@@ -651,6 +651,17 @@ describe('Testing Maestra RN SDK', () => {
       await expect(MaestraSdk.updateToken('newToken')).resolves.toBeUndefined()
     })
 
+    it('updateToken passes the APNs token string to native unchanged on iOS', async () => {
+      const MaestraSdk = require('../index').default
+      const ReactNative = require('react-native')
+      ReactNative.Platform.OS = 'ios'
+      const apnsToken = '0123456789abcdef0123456789ABCDEF0123456789abcdef0123456789abcdef'
+
+      await MaestraSdk.updateToken(apnsToken)
+
+      expect(ReactNative.NativeModules.MaestraSdk.updateAPNSToken).toHaveBeenLastCalledWith(apnsToken)
+    })
+
     it('onPushClickReceived method works correctly', () => {
       const MaestraSdk = require('../index').default
 

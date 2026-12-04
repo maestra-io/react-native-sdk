@@ -1,7 +1,7 @@
 {
   "name": "maestra-sdk",
-  "version": "3.0.0",
-  "target-version": "3.0.0",
+  "version": "3.0.1",
+  "target-version": "3.0.1",
   "description": "SDK for integration React Native mobile apps with Maestra",
   "license": "SEE LICENSE IN LICENSE",
   "main": "lib/commonjs/index",

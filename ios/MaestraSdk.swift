@@ -3,6 +3,7 @@ import MaestraLogger
 
 enum CustomError: Error {
     case tokenAPNSisNull
+    case tokenAPNSisNotHex
 }
 
 extension CustomError: LocalizedError {
@@ -10,8 +11,30 @@ extension CustomError: LocalizedError {
         switch self {
         case .tokenAPNSisNull:
             return NSLocalizedString("APNS token cannot be nullable", comment: "APNS token is null")
+        case .tokenAPNSisNotHex:
+            return NSLocalizedString("APNS token must be a hex string", comment: "APNS token is not hex")
         }
     }
+}
+
+/// Decodes an APNs token passed from JS as hex (e.g. "a1b2...", also the legacy "<a1b2 c3d4 ...>"
+/// NSData description) into the raw bytes `apnsTokenUpdate(deviceToken:)` expects.
+/// Returns nil unless the string is non-empty, even-length hex.
+func apnsTokenData(fromHex token: String) -> Data? {
+    let hex = token.filter { $0 != " " && $0 != "<" && $0 != ">" }
+    guard !hex.isEmpty, hex.count % 2 == 0 else { return nil }
+
+    var data = Data(capacity: hex.count / 2)
+    var index = hex.startIndex
+    while index < hex.endIndex {
+        let next = hex.index(index, offsetBy: 2)
+        // UInt8(_:radix:) alone would accept a "+" sign, so check every character is a hex digit
+        guard hex[index..<next].allSatisfy({ $0.isHexDigit }),
+              let byte = UInt8(hex[index..<next], radix: 16) else { return nil }
+        data.append(byte)
+        index = next
+    }
+    return data
 }
 
 struct PayloadData: Codable {
@@ -118,7 +141,7 @@ class MaestraSdk: NSObject {
     @objc(updateAPNSToken:resolve:rejecter:)
     func updateAPNSToken(_ token: String, resolve: @escaping RCTPromiseResolveBlock, rejecter reject: RCTPromiseRejectBlock) -> Void {
         do {
-            guard let tokenData = token.data(using: .utf8) else { throw CustomError.tokenAPNSisNull }
+            guard let tokenData = apnsTokenData(fromHex: token) else { throw CustomError.tokenAPNSisNotHex }
 
             Maestra.shared.apnsTokenUpdate(deviceToken: tokenData)
 
