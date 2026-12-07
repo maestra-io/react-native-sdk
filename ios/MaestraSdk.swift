@@ -221,6 +221,19 @@ class MaestraSdk: NSObject {
         Maestra.shared.refreshNotificationPermissionStatus()
     }
 
+    @objc(setAdvertisingIdentifier:)
+    func setAdvertisingIdentifier(_ value: String?) {
+        guard let value, !value.isEmpty else {
+            Maestra.shared.setAdvertisingIdentifier(nil)
+            return
+        }
+        guard let identifier = UUID(uuidString: value) else {
+            Maestra.logger.log(level: .error, message: "[RN] setAdvertisingIdentifier: the value is not a UUID, the advertising identifier stays unchanged")
+            return
+        }
+        Maestra.shared.setAdvertisingIdentifier(identifier)
+    }
+
     @objc
     func writeNativeLog(_ message: String, level: Int) {
 

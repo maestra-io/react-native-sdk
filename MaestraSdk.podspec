@@ -18,7 +18,7 @@ Pod::Spec.new do |s|
   # The Maestra iOS SDK ships through Swift Package Manager only from 4.0.0 on; spm_dependency is React Native's helper, which works from 0.87 on.
   spm_dependency(s,
     url: "https://github.com/maestra-io/ios-sdk.git",
-    requirement: { kind: "upToNextMajorVersion", minimumVersion: "4.0.0" },
+    requirement: { kind: "upToNextMajorVersion", minimumVersion: "4.1.0" },
     products: ["Maestra"]
   )
 
