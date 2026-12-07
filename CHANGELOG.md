@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.1.0] - 2026-12-07
+
+### Added
+- iOS: `setAdvertisingIdentifier(identifier: string | null)` passes the app's IDFA to the native SDK, which then uses it instead of reading the IDFA itself. `null`, an empty string or the all-zeros UUID mean there is no IDFA; a value that is not a UUID is ignored and logged. A value set before `initialize` is held until `initialize` runs. Does nothing on Android.
+
+### Changes
+- iOS: `disableTrackingIds: true` now applies on iOS too: `setAdvertisingIdentifier` passes no IDFA and the one passed earlier is cleared.
+- iOS: the Maestra iOS SDK 4.1.0 or later is required (`spm_dependency` up to next major from 4.1.0).
+
 ## [4.0.0] - 2026-12-04
 
 ### Breaking

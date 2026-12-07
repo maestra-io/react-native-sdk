@@ -11,6 +11,8 @@ const { MaestraSdk: MaestraSdkNative, MaestraJsDelivery } = NativeModules
 class MaestraSdkClass {
   private _initialized: boolean
   private _initializing: boolean
+  private _disableTrackingIds?: boolean
+  private _pendingAdvertisingIdentifier?: string | null
   private _callbacks: Array<() => void>
   private _maestraJsDeliveryEvents: NativeEventEmitter
   private _emitterSubscribtion?: EmitterSubscription
@@ -85,7 +87,7 @@ class MaestraSdkClass {
    *   previousUuid: '',
    *   operationsDomain: 'anonymizer.example.com',
    *   shouldIncludeVersionCode: false, // Android only (ignored on iOS). Default value is true
-   *   disableTrackingIds: true, // Android only (ignored on iOS). Default value is false
+   *   disableTrackingIds: true, // Default value is false
    * });
    */
   public async initialize(initializationData: InitializationData) {
@@ -141,7 +143,21 @@ class MaestraSdkClass {
       payload.disableTrackingIds = disableTrackingIds
     }
 
+    this._disableTrackingIds = disableTrackingIds === true
+    const pendingAdvertisingIdentifier = this._pendingAdvertisingIdentifier
+    this._pendingAdvertisingIdentifier = undefined
+
     try {
+      // Before the native initialization, so the first registration already uses the identifier.
+      // Optional call: a native module built without the method must not break initialize.
+      if (Platform.OS === 'ios') {
+        if (this._disableTrackingIds) {
+          MaestraSdkNative.setAdvertisingIdentifier?.(null)
+        } else if (pendingAdvertisingIdentifier !== undefined) {
+          MaestraSdkNative.setAdvertisingIdentifier?.(pendingAdvertisingIdentifier)
+        }
+      }
+
       const payloadString = JSON.stringify(payload)
       this._initialized = await MaestraSdkNative.initialize(payloadString)
       this._initializing = false
@@ -491,6 +507,34 @@ class MaestraSdkClass {
    */
   public refreshNotificationPermissionStatus() {
     return MaestraSdkNative.refreshNotificationPermissionStatus()
+  }
+
+  /**
+   * Passes the app's advertising identifier (IDFA) to Maestra Platform. iOS only, does nothing on Android.
+   *
+   * Once called, the native SDK uses this value instead of reading the IDFA itself and keeps it across
+   * launches until the method is called again. `null`, an empty string or the all-zeros UUID mean there
+   * is no IDFA (no tracking consent). A value that is not a UUID is ignored and logged. The IDFA becomes
+   * the device UUID only when the installation is registered for the first time. A value set before
+   * `initialize` is held and passed on by `initialize` once `disableTrackingIds` is known; with
+   * `disableTrackingIds: true` the IDFA is never passed and `null` is sent instead.
+   *
+   * @param identifier the IDFA, or `null` when tracking is not authorized
+   *
+   * @example
+   * MaestraSdk.setAdvertisingIdentifier(idfa)
+   */
+  public setAdvertisingIdentifier(identifier: string | null) {
+    if (Platform.OS !== 'ios') {
+      return
+    }
+
+    if (this._disableTrackingIds === undefined) {
+      this._pendingAdvertisingIdentifier = identifier
+      return
+    }
+
+    MaestraSdkNative.setAdvertisingIdentifier(this._disableTrackingIds ? null : identifier)
   }
 
   /**

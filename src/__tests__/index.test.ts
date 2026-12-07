@@ -150,6 +150,7 @@ jest.mock('react-native', () => {
           resolve(true)
         })
     ),
+    setAdvertisingIdentifier: jest.fn(),
   }
 
   actualReactNative.NativeModules.MaestraJsDelivery = {
@@ -595,6 +596,113 @@ describe('Testing Maestra RN SDK', () => {
 
       const calledWith = (MaestraSdkNative.initialize as jest.Mock).mock.calls.slice(-1)[0][0]
       expect(JSON.parse(calledWith)).not.toHaveProperty('disableTrackingIds')
+    })
+
+    describe('setAdvertisingIdentifier', () => {
+      const idfa = 'EA7583CD-A667-48BC-B806-42ECB2B48606'
+
+      const load = (os: 'ios' | 'android') => {
+        const reactNative = require('react-native')
+        reactNative.Platform.OS = os
+        const native = reactNative.NativeModules.MaestraSdk
+        const setIdentifier = native.setAdvertisingIdentifier as jest.Mock
+        const initialize = native.initialize as jest.Mock
+        setIdentifier.mockClear()
+        initialize.mockClear()
+        return { MaestraSdk: require('../index').default, setIdentifier, initialize }
+      }
+
+      it('passes the identifier to native on iOS', async () => {
+        const { MaestraSdk, setIdentifier } = load('ios')
+
+        await MaestraSdk.initialize(initializationData)
+        MaestraSdk.setAdvertisingIdentifier(idfa)
+
+        expect(setIdentifier.mock.calls).toEqual([[idfa]])
+      })
+
+      it('passes null to native when disableTrackingIds is true', async () => {
+        const { MaestraSdk, setIdentifier } = load('ios')
+
+        await MaestraSdk.initialize({ ...initializationData, disableTrackingIds: true })
+        setIdentifier.mockClear()
+        MaestraSdk.setAdvertisingIdentifier(idfa)
+
+        expect(setIdentifier.mock.calls).toEqual([[null]])
+      })
+
+      it('holds an identifier set before initialize until disableTrackingIds is known', async () => {
+        const { MaestraSdk, setIdentifier } = load('ios')
+
+        MaestraSdk.setAdvertisingIdentifier(idfa)
+        expect(setIdentifier).not.toHaveBeenCalled()
+
+        await MaestraSdk.initialize({ ...initializationData, disableTrackingIds: true })
+
+        expect(setIdentifier.mock.calls).toEqual([[null]])
+      })
+
+      it('passes an identifier held before initialize to native before the native initialization', async () => {
+        const { MaestraSdk, setIdentifier, initialize } = load('ios')
+
+        MaestraSdk.setAdvertisingIdentifier(idfa)
+        await MaestraSdk.initialize(initializationData)
+
+        expect(setIdentifier.mock.calls).toEqual([[idfa]])
+        expect(setIdentifier.mock.invocationCallOrder[0]).toBeLessThan(initialize.mock.invocationCallOrder[0])
+      })
+
+      it('passes only the last value set before initialize, so a withdrawn consent reaches native as null', async () => {
+        const { MaestraSdk, setIdentifier } = load('ios')
+
+        MaestraSdk.setAdvertisingIdentifier(idfa)
+        MaestraSdk.setAdvertisingIdentifier(null)
+        await MaestraSdk.initialize(initializationData)
+
+        expect(setIdentifier.mock.calls).toEqual([[null]])
+      })
+
+      it('passes an identifier set while initialize is in flight', async () => {
+        const { MaestraSdk, setIdentifier } = load('ios')
+
+        const initializing = MaestraSdk.initialize(initializationData)
+        MaestraSdk.setAdvertisingIdentifier(idfa)
+        await initializing
+
+        expect(setIdentifier.mock.calls).toEqual([[idfa]])
+      })
+
+      it('initialize with disableTrackingIds clears the identifier in native before the native initialization', async () => {
+        const { MaestraSdk, setIdentifier, initialize } = load('ios')
+
+        await MaestraSdk.initialize({ ...initializationData, disableTrackingIds: true })
+
+        expect(setIdentifier.mock.calls).toEqual([[null]])
+        expect(setIdentifier.mock.invocationCallOrder[0]).toBeLessThan(initialize.mock.invocationCallOrder[0])
+      })
+
+      it('initialize with disableTrackingIds still initializes when the native module has no setter', async () => {
+        const { MaestraSdk, setIdentifier, initialize } = load('ios')
+        const native = require('react-native').NativeModules.MaestraSdk
+        delete native.setAdvertisingIdentifier
+
+        try {
+          await MaestraSdk.initialize({ ...initializationData, disableTrackingIds: true })
+
+          expect(initialize).toHaveBeenCalledTimes(1)
+        } finally {
+          native.setAdvertisingIdentifier = setIdentifier
+        }
+      })
+
+      it('never reaches native on Android', async () => {
+        const { MaestraSdk, setIdentifier } = load('android')
+
+        await MaestraSdk.initialize({ ...initializationData, disableTrackingIds: true })
+        MaestraSdk.setAdvertisingIdentifier(idfa)
+
+        expect(setIdentifier).not.toHaveBeenCalled()
+      })
     })
 
     it('getDeviceUUID method works correctly', async () => {
