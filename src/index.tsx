@@ -8,6 +8,9 @@ import { LogLevel } from './LogLevel'
 
 const { MaestraSdk: MaestraSdkNative, MaestraJsDelivery } = NativeModules
 
+// Same format as Swift's UUID(uuidString:), which the native SDK uses to validate the IDFA
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 class MaestraSdkClass {
   private _initialized: boolean
   private _initializing: boolean
@@ -530,6 +533,11 @@ class MaestraSdkClass {
     }
 
     if (this._disableTrackingIds === undefined) {
+      // A malformed value would replace a held valid IDFA and then be dropped by native at initialize
+      if (identifier && !UUID_PATTERN.test(identifier)) {
+        console.warn('MaestraSdk.setAdvertisingIdentifier: the value is not a UUID and is ignored')
+        return
+      }
       this._pendingAdvertisingIdentifier = identifier
       return
     }
