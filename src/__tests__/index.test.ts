@@ -662,6 +662,16 @@ describe('Testing Maestra RN SDK', () => {
         expect(setIdentifier.mock.calls).toEqual([[null]])
       })
 
+      it('ignores a malformed identifier set before initialize, so a held valid one still reaches native', async () => {
+        const { MaestraSdk, setIdentifier } = load('ios')
+
+        MaestraSdk.setAdvertisingIdentifier(idfa)
+        MaestraSdk.setAdvertisingIdentifier('invalid')
+        await MaestraSdk.initialize(initializationData)
+
+        expect(setIdentifier.mock.calls).toEqual([[idfa]])
+      })
+
       it('passes an identifier set while initialize is in flight', async () => {
         const { MaestraSdk, setIdentifier } = load('ios')
 

@@ -28,7 +28,7 @@ iOS: install the pods. The `MaestraSdk` pod pulls the [Maestra iOS SDK](https://
 cd ios && pod install
 ```
 
-iOS notification extensions (rich push): in Xcode, choose **File → Add Package Dependencies...**, enter `https://github.com/maestra-io/ios-sdk`, pick **Up to Next Major Version** from `4.0.0`, and add the products to the extension targets:
+iOS notification extensions (rich push): in Xcode, choose **File → Add Package Dependencies...**, enter `https://github.com/maestra-io/ios-sdk`, pick **Up to Next Major Version** from `4.1.0`, and add the products to the extension targets:
 
 - `MaestraNotificationsService` to the Notification Service Extension;
 - `MaestraNotificationsContent` to the Notification Content Extension.
